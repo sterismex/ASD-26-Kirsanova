@@ -1,7 +1,6 @@
 #include <iostream>
 #include <stdexcept>
 #include <random>
-#include <cstddef>
 
 template <typename T>
 class LinkedList 
@@ -50,12 +49,11 @@ class LinkedList
     {
       return size;
     }
-    //bool empty() const { return size == 0; }
 
     LinkedList() = default;
     
     ~LinkedList()
-     { 
+    { 
       clear(); 
     }
 
@@ -119,6 +117,7 @@ class LinkedList
       do {
         push_tail(p->value);
         p = p->next;
+        size++;
       } while (p != other.head);
     }
 
@@ -134,6 +133,7 @@ class LinkedList
       do {
         push_head(p->value); 
         p = p->prev;
+        size++;
       } while (p != other.tail);
     }
   

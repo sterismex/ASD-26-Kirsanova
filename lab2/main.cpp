@@ -34,6 +34,7 @@ std::cout << '\n' << "l2 after delete_node  " << l2 << '\n' << std::endl;
 std::cout << "\nl2[0] = " << l2[0] << std::endl;
 std::cout << "l2[9] = " << l2[9] << " (9 % 9 = 0)" << std::endl;
 std::cout << "l2[-9] = " << l2[-9] << " (-9 + 9 = 0)" << std::endl;
+std::cout << '\n' << l2[-21] << std::endl;
 l2[1] = 666;
 std::cout << "l2 with 666:  " << l2 << std::endl;
 
