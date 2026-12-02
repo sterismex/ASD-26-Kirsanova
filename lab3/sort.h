@@ -41,3 +41,53 @@ stats shaker (std::vector<int> & vec)
     }
     return stat;
     }
+
+    stats NTWMS (std::vector<int>& vec)
+    {
+        
+        stats stat;
+        if (vec.size()<2) return stat;
+        std::vector<int> sorted (vec.size());
+        while (true) {
+        size_t runs_count = 0; 
+        size_t i = 0;
+        size_t n = vec.size();
+
+        while (i < n) 
+        {
+            
+            size_t start1 = i;
+            while (i + 1 < n) {
+                ++stat.comparison_count;
+                if (vec[i] <= vec[i + 1]) {
+                    ++i;
+                } else {
+                    break;
+                }
+            }
+            size_t end1 = i;
+            ++i; 
+
+            if (i >= n) 
+            {
+                for (size_t k = start1; k <= end1; ++k) {
+                    sorted[k] = vec[k];
+                    ++stat.copy_count;
+                }
+                break;
+            }
+
+        }
+        size_t start2 = i;
+            while (i + 1 < n) {
+                ++s.comparison_count;
+                if (vec[i] <= vec[i + 1]) {
+                    ++i;
+                } else {
+                    break;
+                }
+            }
+            size_t end2 = i;
+            ++i;
+    }
+    
