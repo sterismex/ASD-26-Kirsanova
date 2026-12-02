@@ -48,16 +48,20 @@ stats shaker (std::vector<int> & vec)
         stats stat;
         if (vec.size()<2) return stat;
         std::vector<int> sorted (vec.size());
-        while (true) {
+       
+        while (true) 
+        {
         size_t runs_count = 0; 
         size_t i = 0;
         size_t n = vec.size();
+       
 
         while (i < n) 
         {
             
             size_t start1 = i;
-            while (i + 1 < n) {
+            while (i + 1 < n) 
+            {
                 ++stat.comparison_count;
                 if (vec[i] <= vec[i + 1]) {
                     ++i;
@@ -76,11 +80,10 @@ stats shaker (std::vector<int> & vec)
                 }
                 break;
             }
-
-        }
-        size_t start2 = i;
-            while (i + 1 < n) {
-                ++s.comparison_count;
+            size_t start2 = i;
+            while (i + 1 < n)
+             {
+                ++stat.comparison_count;
                 if (vec[i] <= vec[i + 1]) {
                     ++i;
                 } else {
@@ -89,5 +92,41 @@ stats shaker (std::vector<int> & vec)
             }
             size_t end2 = i;
             ++i;
-    }
-    
+            size_t p1, p3 = start1;
+            size_t p2 = start2;
+            while (p1 <= end1 && p2<=end2 )
+            {
+                ++stat.comparison_count;
+                if (vec[p1]<= vec[p2])
+                {
+                    sorted[p3++] = vec[p1++];
+                }
+                else
+                {
+                    sorted[p3++] = vec[p2++];
+                }
+                ++stat.copy_count; 
+            }
+            while (p1 <= end1) 
+            {
+                sorted[p3++] = vec[p1++];
+                ++stat.copy_count;
+            }
+            while (p2 <= end2) {
+                sorted[p3++] = vec[p2++];
+                ++stat.copy_count;
+            }
+            ++runs_count;
+        }
+         for (size_t k = 0; k<n; ++k)
+            {
+                if (vec[k]!=sorted[k])
+                {
+                    vec[k] = sorted[k];
+                    ++stat.copy_count;
+                }
+            }
+         if (runs_count == 0) break;
+        }
+        return stat;  
+    }   
