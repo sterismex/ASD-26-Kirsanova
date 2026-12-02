@@ -92,8 +92,10 @@ stats shaker (std::vector<int> & vec)
             }
             size_t end2 = i;
             ++i;
-            size_t p1, p3 = start1;
+            size_t p1 = start1;
             size_t p2 = start2;
+            size_t p3 = start1;
+            
             while (p1 <= end1 && p2<=end2 )
             {
                 ++stat.comparison_count;
